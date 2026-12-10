@@ -3922,9 +3922,9 @@
       },
       {
         "轮次": "R3 期货公司报告",
-        "覆盖": "2026-12-09回溯研究：83/83个代码已分别发起独立定向检索；代码：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、IF、IH、IC、IM、T、TF、TS；未发起查询：无。",
-        "本轮执行结果": "部分完成；83/83均有独立检索发起记录，部分结果已摘录或打开；逐品种完整原始证据审阅、同口径交叉验证及闭环验收通过0/83。检索发起不等同研究完成；未完成品种：全部83个代码。",
-        "本轮未完成原因": "逐篇打开原文并审阅全部相关品种观点、发布时间、统计日期和预期修正；搜索返回为空/转载/聚合结果或数据日期不清均不能算已完成，故保留待核状态。"
+        "覆盖": "50/83个代码已分别发起独立期货公司报告检索；已独立检索：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、MA、FG、fb、bb、PF、si、ao、lc、ad、op；未独立检索：p、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、TL、br、ec、lg、ps、bz、PL、pt、pd、SO、li、IF、IH、IC、IM、T、TF、TS。多品种报告中的关联提及不计入独立覆盖。",
+        "本轮执行结果": "部分完成；50/83有单品种报告检索记录，但逐篇原文、发布日期、数据日期、全部相关品种观点及预期修正完成核验0/83；未独立检索代码33个，完整研究验收仍为0/83。",
+        "本轮未完成原因": "剩余33个代码未取得独立期货公司报告检索：p、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、TL、br、ec、lg、ps、bz、PL、pt、pd、SO、li、IF、IH、IC、IM、T、TF、TS；已检索的50个也未逐篇完成原始报告与全部图表数据审阅，不能以汇总晨报或多品种报告中的提及代替。"
       },
       {
         "轮次": "R4 交易所及库存仓单",
