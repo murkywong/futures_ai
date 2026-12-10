@@ -2865,7 +2865,7 @@
       {
         "轮次": "R1 新闻公告",
         "覆盖": "83/83个指定代码均已分别发起单品种检索；代码清单：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、IF、IH、IC、IM、T、TF、TS。关键词/检索维度：逐品种检索关键词：代码+中文品名+产业链/上下游名称+企业公告/政策/突发事件/行业新闻；需核验原始发布时间、事件发生日和数据日期。 未检索代码：无。",
-        "本轮执行结果": "搜索请求已覆盖83/83，未检索代码：无；但未完成83个代码的原始发布页、事件日期与反向来源逐项审计。 未达到本轮完整验收的代码：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、IF、IH、IC、IM、T、TF、TS。",
+        "本轮执行结果": "部分完成，搜索请求覆盖83/83；原始来源、真实发布时间、事件发生日、数据日期及反向证据逐品种完整审核0/83，未完成完整核验的代码为全部83个指定代码。",
         "本轮未完成原因": "部分搜索结果停留在搜索摘要、转载或行业二次解读；每个品种尚未全部完成原始来源及发布时间交叉验证。"
       },
       {
