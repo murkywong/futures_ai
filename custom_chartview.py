@@ -3289,8 +3289,56 @@ class CustomChartView(QChartView):
         #     pass
         ############################################################################################
 
+    def _draw_pre_price_axis_labels(self):
+        """在左侧价格轴刻度区域绘制昨收、昨高、昨低和中间价标签。"""
+        if not (self.pre_bottom_price and self.pre_top_price):
+            return
+
+        plot = self.chart.plotArea()
+        if plot.isNull() or self.axis_y3.max() <= self.axis_y3.min():
+            return
+
+        labels = [
+            (self.pre_close_price, QColor("black")),
+            (self.pre_top_price, QColor("#D90429")),
+            (self.pre_bottom_price, QColor("#16A34A")),
+            ((self.pre_top_price + self.pre_bottom_price) / 2, QColor("#78350F")),
+        ]
+
+        plot_left = self.mapFromScene(self.chart.mapToScene(QPointF(plot.left(), plot.top()))).x()
+        painter = QPainter(self.viewport())
+        try:
+            painter.setRenderHint(QPainter.Antialiasing)
+            font = painter.font()
+            font.setPointSizeF(max(7.0, font.pointSizeF() - 1))
+            painter.setFont(font)
+            fm = QFontMetrics(font)
+            padding_x, padding_y = 4, 2
+            label_height = fm.height() + padding_y * 2
+
+            for value, bg_color in labels:
+                if value is None:
+                    continue
+                chart_pos = self.chart.mapToPosition(QPointF(0, value), self.price_series)
+                y = self.mapFromScene(self.chart.mapToScene(chart_pos)).y()
+                if y < 0 or y > self.viewport().height():
+                    continue
+
+                text = f"{value:.2f}"
+                label_width = fm.horizontalAdvance(text) + padding_x * 2
+                rect = QRectF(plot_left - label_width - 3, y - label_height / 2, label_width, label_height)
+
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(bg_color)
+                painter.drawRect(rect)
+                painter.setPen(QColor("white"))
+                painter.drawText(rect, Qt.AlignCenter, text)
+        finally:
+            painter.end()
+
     def paintEvent(self, event):
         super().paintEvent(event)
+        self._draw_pre_price_axis_labels()
         # update_needed = self.generate_custom_ticks_and_labels()
         
         # self.draw_custom_labels()
