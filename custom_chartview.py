@@ -3290,12 +3290,13 @@ class CustomChartView(QChartView):
         ############################################################################################
 
     def _draw_pre_price_axis_labels(self):
-        """在左侧价格轴刻度区域绘制昨收、昨高、昨低和中间价标签。"""
+        """在左侧价格轴绘制昨收、昨高、昨低和中间价标签，超出坐标范围时贴边显示。"""
         if not (self.pre_bottom_price and self.pre_top_price):
             return
 
         plot = self.chart.plotArea()
-        if plot.isNull() or self.axis_y3.max() <= self.axis_y3.min():
+        axis_min, axis_max = self.axis_y3.min(), self.axis_y3.max()
+        if plot.isNull() or axis_max <= axis_min:
             return
 
         labels = [
@@ -3305,7 +3306,10 @@ class CustomChartView(QChartView):
             ((self.pre_top_price + self.pre_bottom_price) / 2, QColor("#78350F")),
         ]
 
-        plot_left = self.mapFromScene(self.chart.mapToScene(QPointF(plot.left(), plot.top()))).x()
+        top_left = self.mapFromScene(self.chart.mapToScene(QPointF(plot.left(), plot.top())))
+        bottom_right = self.mapFromScene(self.chart.mapToScene(QPointF(plot.right(), plot.bottom())))
+        plot_left, plot_top, plot_bottom = top_left.x(), top_left.y(), bottom_right.y()
+
         painter = QPainter(self.viewport())
         try:
             painter.setRenderHint(QPainter.Antialiasing)
@@ -3319,15 +3323,19 @@ class CustomChartView(QChartView):
             for value, bg_color in labels:
                 if value is None:
                     continue
-                chart_pos = self.chart.mapToPosition(QPointF(0, value), self.price_series)
-                y = self.mapFromScene(self.chart.mapToScene(chart_pos)).y()
-                if y < 0 or y > self.viewport().height():
-                    continue
 
                 text = f"{value:.2f}"
                 label_width = fm.horizontalAdvance(text) + padding_x * 2
-                rect = QRectF(plot_left - label_width - 3, y - label_height / 2, label_width, label_height)
 
+                if value > axis_max:
+                    y = plot_top - label_height / 2
+                elif value < axis_min:
+                    y = plot_bottom + label_height / 2
+                else:
+                    chart_pos = self.chart.mapToPosition(QPointF(0, value), self.price_series)
+                    y = self.mapFromScene(self.chart.mapToScene(chart_pos)).y()
+
+                rect = QRectF(plot_left - label_width - 3, y - label_height / 2, label_width, label_height)
                 painter.setPen(Qt.NoPen)
                 painter.setBrush(bg_color)
                 painter.drawRect(rect)
