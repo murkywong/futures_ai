@@ -123,19 +123,13 @@ class PositionTable(QTableWidget):
 
 
     def sizeHint(self):
-        width = self.frameWidth() * 2
+        width = self.frameWidth() * 2 + self.horizontalHeader().length()
         if self.verticalHeader().isVisible():
             width += self.verticalHeader().width()
-        for i in range(self.columnCount()):
-            width += self.columnWidth(i)
-
-        height = self.frameWidth() * 2
+        height = self.frameWidth() * 2 + self.verticalHeader().length()
         if self.horizontalHeader().isVisible():
             height += self.horizontalHeader().height()
-        for i in range(self.rowCount()):
-            height += self.rowHeight(i)
-
-        min_height = self.defaultHeight + self.frameWidth()*2
+        min_height = self.defaultHeight + self.frameWidth() * 2
         return QSize(width, max(height, min_height))
 
 class PositionTableWindow(QWidget):
@@ -326,15 +320,12 @@ class PositionTableWindow(QWidget):
                     add_button = QPushButton(str(add_price))
                     add_button.setToolTip(f"加仓 {d['add_volume']} 手")    
                     add_button.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips, True)
-                    add_button.setFlat(True)  
-                    add_button.setStyleSheet(f"""   
-                        QPushButton {{
-                            padding: 5px;
-                        }}
-                        QPushButton:hover {{
-                            background: {'red' if direction == 'long' else 'green'};
-                            color: white;
-                        }}
+                    add_button.setFlat(True)
+                    add_button.setAttribute(Qt.WidgetAttribute.WA_Hover, True)
+                    add_button.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+                    add_button.setStyleSheet(f"""
+                        QPushButton {{ background-color: transparent; border: none; padding: 5px; }}
+                        QPushButton:enabled:hover {{ background-color: {'red' if direction == 'long' else 'green'}; color: white; }}
                     """)
                     # def sell(self, symbol, price, volume, offset=Offset.OPEN,exchange=None):
                     add_button.clicked.connect(lambda _, add_func=d["open_func"], s=symbol, p=add_price, v=d["add_volume"], e=d["exchange"]: add_func(s, p, v, exchange= e))
@@ -373,15 +364,12 @@ class PositionTableWindow(QWidget):
                     reduce_button = QPushButton(str(reduce_price))     
                     reduce_button.setToolTip(f"减仓 {d['reduce_volume']} 手")
                     reduce_button.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips, True)
-                    reduce_button.setFlat(True)  
+                    reduce_button.setFlat(True)
+                    reduce_button.setAttribute(Qt.WidgetAttribute.WA_Hover, True)
+                    reduce_button.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
                     reduce_button.setStyleSheet(f"""
-                        QPushButton {{
-                            padding: 5px;
-                        }}
-                        QPushButton:hover {{
-                            background: {'green' if direction == 'long' else 'red'};
-                            color: white;
-                        }}
+                        QPushButton {{ background-color: transparent; border: none; padding: 5px; }}
+                        QPushButton:enabled:hover {{ background-color: {'green' if direction == 'long' else 'red'}; color: white; }}
                     """)
 
                     reduce_button.clicked.connect(lambda _, reduce_func=d["close_func"], s=symbol, p=reduce_price, v=d["reduce_volume"], o=d["close_offset"], e=d["exchange"]: reduce_func(s, p, v, o, e))
@@ -426,23 +414,23 @@ class PositionTableWindow(QWidget):
                 self.table.removeRow(row)
                 self._rebuild_row_map()
 
-        # 自动调整表格行列尺寸
+        # 行列尺寸和 cellWidget 的 sizeHint 在布局完成后才稳定，延迟到下一轮事件循环统一计算
         self.table.resizeColumnsToContents()
         self.table.resizeRowsToContents()
-
-        # 重新调整窗口尺寸
-        self._adjust_window_size()
-
+        self.table.updateGeometry()
+        QTimer.singleShot(0, self._adjust_window_size)
 
     def _adjust_window_size(self):
-
-        self.table.resize(self.table.sizeHint())
-        """根据表格内容自动调整窗体大小"""
+        """根据表格内容重新计算表格和窗体尺寸。"""
+        self.table.resizeColumnsToContents()
+        self.table.resizeRowsToContents()
+        self.table.updateGeometry()
+        self.layout().activate()
+        table_size = self.table.sizeHint()
         top_height = self.min_btn.height()
-        total_width = self.table.sizeHint().width()
-        total_height = self.table.sizeHint().height() + top_height #+ 6
-        self.resize(total_width, total_height)
-        # self.layout().activate()  # 强制布局更新
+        self.table.resize(table_size)
+        self.resize(table_size.width(), table_size.height() + top_height)
+        self.layout().activate()
 
 
     def _rebuild_row_map(self):
