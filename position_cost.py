@@ -123,14 +123,9 @@ class PositionTable(QTableWidget):
 
 
     def sizeHint(self):
-        width = self.frameWidth() * 2 + self.horizontalHeader().length()
-        if self.verticalHeader().isVisible():
-            width += self.verticalHeader().width()
-        height = self.frameWidth() * 2 + self.verticalHeader().length()
-        if self.horizontalHeader().isVisible():
-            height += self.horizontalHeader().height()
-        min_height = self.defaultHeight + self.frameWidth() * 2
-        return QSize(width, max(height, min_height))
+        width = self.frameWidth() * 2 + sum(self.columnWidth(col) for col in range(self.columnCount()))
+        height = self.frameWidth() * 2 + sum(self.rowHeight(row) for row in range(self.rowCount()))
+        return QSize(width, max(height, self.defaultHeight + self.frameWidth() * 2))
 
 class PositionTableWindow(QWidget):
     position_update = Signal(object)
@@ -421,15 +416,38 @@ class PositionTableWindow(QWidget):
         QTimer.singleShot(0, self._adjust_window_size)
 
     def _adjust_window_size(self):
-        """根据表格内容重新计算表格和窗体尺寸。"""
-        self.table.resizeColumnsToContents()
-        self.table.resizeRowsToContents()
-        self.table.updateGeometry()
+        """根据每个单元格（包括 cellWidget）的实际内容调整表格和窗体。"""
+        table = self.table
+        table.setUpdatesEnabled(False)
+        for col in range(table.columnCount()):
+            width = 0
+            for row in range(table.rowCount()):
+                item = table.item(row, col)
+                widget = table.cellWidget(row, col)
+                if item:
+                    width = max(width, item.sizeHint().width(), table.fontMetrics().horizontalAdvance(item.text()) + 12)
+                if widget:
+                    width = max(width, widget.sizeHint().width(), widget.minimumSizeHint().width())
+            table.setColumnWidth(col, max(width + 12, 8))
+        for row in range(table.rowCount()):
+            height = 0
+            for col in range(table.columnCount()):
+                item = table.item(row, col)
+                widget = table.cellWidget(row, col)
+                if item:
+                    height = max(height, item.sizeHint().height())
+                if widget:
+                    height = max(height, widget.sizeHint().height(), widget.minimumSizeHint().height())
+            table.setRowHeight(row, max(height + 6, table.fontMetrics().height() + 6))
+        table.setUpdatesEnabled(True)
+        table_size = table.sizeHint()
+        table.resize(table_size)
         self.layout().activate()
-        table_size = self.table.sizeHint()
-        top_height = self.min_btn.height()
-        self.table.resize(table_size)
-        self.resize(table_size.width(), table_size.height() + top_height)
+        top_size = self.layout().itemAt(0).sizeHint()
+        margins = self.layout().contentsMargins()
+        width = max(table_size.width(), top_size.width()) + margins.left() + margins.right()
+        height = table_size.height() + top_size.height() + margins.top() + margins.bottom()
+        self.resize(width, height)
         self.layout().activate()
 
 
