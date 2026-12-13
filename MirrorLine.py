@@ -228,13 +228,13 @@ class MirrorLineManager:
         painter.setPen(QPen(color, width, style))
         painter.drawLine(QPointF(plot_rect.left(), y), QPointF(plot_rect.right(), y))
 
-    def _draw_price_label(self, painter, plot_rect, price, color, text=None, background=False):
+    def _draw_price_label(self, painter, plot_rect, price, color, text=None, background=False, x=None):
         if price is None:
             return
         text = text if text is not None else f"{price:.2f}"
         fm = QFontMetrics(painter.font())
         text_width = fm.horizontalAdvance(text)
-        x = plot_rect.right() - text_width
+        x = plot_rect.right() - text_width if x is None else x
         y = self._map_price_y(price)
         if background:
             painter.fillRect(QRectF(x - 2, y - 1, text_width + 4, fm.height() + 2), QColor(255, 255, 255, 220))
@@ -288,10 +288,14 @@ class MirrorLineManager:
                 self._draw_horizontal_line(painter, plot_rect, self.possible_bottom, QColor("red"), 1, Qt.DashLine)
             painter.restore()
 
-            if self.possible_top is not None:
-                self._draw_price_label(painter, plot_rect, self.possible_top, QColor("darkgreen"), background=True)
-            if self.possible_bottom is not None:
-                self._draw_price_label(painter, plot_rect, self.possible_bottom, QColor("red"), background=True)
+            if self.possible_top is not None or self.possible_bottom is not None:
+                label_price = self.possible_top if self.possible_top is not None else self.possible_bottom
+                label_point = self.chart.mapToPosition(QPointF(view.price_series.count() + 5, label_price), view.price_series)
+                label_x = view.mapFromScene(self.chart.mapToScene(label_point)).x()
+                if self.possible_top is not None:
+                    self._draw_price_label(painter, plot_rect, self.possible_top, QColor("darkgreen"), background=True, x=label_x)
+                if self.possible_bottom is not None:
+                    self._draw_price_label(painter, plot_rect, self.possible_bottom, QColor("red"), background=True, x=label_x)
         finally:
             painter.restore()
 
