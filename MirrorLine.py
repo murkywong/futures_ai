@@ -348,38 +348,6 @@ class MirrorLineManager:
         self.possible_bottom = math.floor(bottom / step) * step
         self._request_update()
 
-    def update_possible_top_bottom(self, top, bottom):
-        if not top or not bottom:
-            return
-
-        top = math.ceil(top / self.chart.parent().min_price_change) * self.chart.parent().min_price_change
-        bottom = math.floor(bottom / self.chart.parent().min_price_change) * self.chart.parent().min_price_change
-        # print(top, bottom)
-
-        self.possible_top_line.replace([QPointF(-1, top), QPointF(10000, top)])
-        self.possible_bottom_line.replace([QPointF(-1, bottom), QPointF(10000, bottom)])
-
-        self.set_possible_top_bottom_text(top, bottom)
-
-    def set_possible_top_bottom_text(self, top, bottom):
-        if not top or not bottom:
-            return
-        top = math.ceil(top / self.chart.parent().min_price_change) * self.chart.parent().min_price_change
-        bottom = math.floor(bottom / self.chart.parent().min_price_change) * self.chart.parent().min_price_change
-        
-        self.possible_top_text.setPlainText(f"{top:.2f}")
-        self.possible_bottom_text.setPlainText(f"{bottom:.2f}")
-
-        x = self.chart.parent().price_series.count() + 5
-
-        chart_pos = QPointF(x, top)
-        scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-        self.possible_top_text.setPos(scene_pos)
-
-        chart_pos = QPointF(x, bottom)
-        scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-        self.possible_bottom_text.setPos(scene_pos)
-
     def switch_lines_visible(self, isVisible=None):
         self.isHide = not isVisible if isVisible is not None else not self.isHide
         self._request_update()
