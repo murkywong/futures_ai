@@ -171,8 +171,6 @@ class MirrorLineManager:
 
         else:
             # 价格等于均线时，不绘制任何对称线
-            # self.mirror_line_above.clear()
-            # self.mirror_line_below.clear()
             self.last_state = "equal"
 
         if self.low_below_ma and self.high_above_ma_diff is None:
@@ -212,7 +210,6 @@ class MirrorLineManager:
             if self.middle_line != middle_line:
                 self.middle_line = middle_line
         self._request_update()
-    '''
     def set_price_text(self):     
         x = self.chart.parent().price_series.count() + 5
         if self.resistance is not None:          
