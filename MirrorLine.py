@@ -210,41 +210,6 @@ class MirrorLineManager:
             if self.middle_line != middle_line:
                 self.middle_line = middle_line
         self._request_update()
-    def set_price_text(self):     
-        x = self.chart.parent().price_series.count() + 5
-        if self.resistance is not None:          
-            chart_pos = QPointF(x, self.resistance)
-            scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-            self.resistance_text.setPos(scene_pos)
-            self.resistance_text.setPlainText(f"{self.resistance:.2f}")
-
-            for _, support_text in self.support_lines:
-                chart_pos = QPointF(x, float(support_text.toPlainText()))
-                scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-                support_text.setPos(scene_pos)
-        if self.support is not None:
-            # 将图表坐标转换为场景坐标
-            chart_pos = QPointF(x, self.support)
-            scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-            self.support_text.setPos(scene_pos)
-            # self.support_text.setPos(scene_pos.x(), scene_pos.y() - self.support_text.boundingRect().height() / 2)
-            self.support_text.setPlainText(f"{self.support:.2f}")
-
-            for _, resistance_text in self.resistance_lines:
-                chart_pos = QPointF(x, float(resistance_text.toPlainText()))
-                scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-                resistance_text.setPos(scene_pos)
-            
-        if self.middle_line:
-            chart_pos = QPointF(x, self.middle_line)
-            scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
-            self.middle_line_text.setPos(scene_pos)
-            self.middle_line_text.setPlainText(f"{self.middle_line:.2f}")
-
-            # print(self.support_list)
-            # print(self.resistance_list)
-    '''
-
     def set_price_text(self):
         self._request_update()
 
