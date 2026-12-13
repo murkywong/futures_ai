@@ -5,11 +5,8 @@ v2:
             同向线最低点首次反弹超过阈值后将关键线设置为反弹距离，只有一条关键线时候这个线要随反弹变化，
             直到反弹生成镜像线或关键线大于1条。
 """
-from PySide6.QtCharts import QLineSeries
-from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import  QPen, QColor
-from PySide6.QtWidgets import QGraphicsTextItem
-from position_cost_line import BackgroundTextItem
+from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtGui import QPen, QColor, QFontMetrics
 import math
 
 # from globals import contract_info
@@ -42,171 +39,31 @@ class MirrorLineManager:
         self.max_supports = 0
         self.max_resistances = 0
 
-        # 创建两条水平线
-        self.mirror_line_above = QLineSeries()
-        self.mirror_line_below = QLineSeries()
-        self.middle_line_series = QLineSeries()
-
         self.support_lines = []
         self.resistance_lines = []
         self.middle_line = 0
 
         self.isHide = False
-
-
-
-        self.support_text = QGraphicsTextItem()
-        self.resistance_text = QGraphicsTextItem()
-        self.middle_line_text = QGraphicsTextItem()
-
-        self.support_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        self.resistance_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        self.middle_line_text.document().setDocumentMargin(0)  # 设置文档边距为0
-
-        
-        self.support_text.setDefaultTextColor(QColor('red'))
-        self.resistance_text.setDefaultTextColor(QColor('green'))
-        self.middle_line_text.setDefaultTextColor(QColor('darkorange'))
-
-
-
-        self.chart.scene().addItem(self.support_text)
-        self.chart.scene().addItem(self.resistance_text)
-        self.chart.scene().addItem(self.middle_line_text)
-
-
-        # self.mirror_line_above.setUseOpenGL(True)
-        # self.mirror_line_below.setUseOpenGL(True)
-
-        self.mirror_line_above.setPen(QPen(QColor('red'), 1))
-        self.mirror_line_below.setPen(QPen(QColor('green'), 1))
-        self.middle_line_series.setPen(QPen(QColor('darkorange'), 1))
-
-
-        chart.addSeries(self.mirror_line_above)
-        chart.addSeries(self.mirror_line_below)
-        chart.addSeries(self.middle_line_series)
-
-
-        # 将坐标轴与系列关联
-        self.mirror_line_above.attachAxis(self.axisX)
-        self.mirror_line_above.attachAxis(self.axisY)
-        self.mirror_line_below.attachAxis(self.axisX)
-        self.mirror_line_below.attachAxis(self.axisY)
-        self.middle_line_series.attachAxis(self.axisX)
-        self.middle_line_series.attachAxis(self.axisY)
-
-        self.mirror_line_above.pointsReplaced.connect(self.set_price_text)
-        self.mirror_line_below.pointsReplaced.connect(self.set_price_text)
-        self.middle_line_series.pointsReplaced.connect(self.set_price_text)
-
-        ###########################################################################
-        # 以下为通过rsi计算的顶底线的相关代码
-        ###########################################################################
-
-        # 创建两条水平线
-        self.possible_top_line = QLineSeries()
-        self.possible_bottom_line = QLineSeries()
-
-        # self.possible_top_text = QGraphicsTextItem()
-        # self.possible_bottom_text = QGraphicsTextItem()
-
-        # self.possible_top_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        # self.possible_bottom_text.document().setDocumentMargin(0)  # 设置文档边距为0
-
-        self.possible_top_line.setPen(QPen(QColor('green'), 1, Qt.DashLine))
-        self.possible_bottom_line.setPen(QPen(QColor('red'), 1, Qt.DashLine))
-
-        # self.possible_top_text.setDefaultTextColor(QColor('green'))
-        # self.possible_bottom_text.setDefaultTextColor(QColor('red'))
-
-        self.possible_top_text = BackgroundTextItem(text_color=QColor("darkgreen"), bg_color=QColor(255, 255, 255, 220))
-        self.possible_bottom_text = BackgroundTextItem(text_color=QColor("red"), bg_color=QColor(255, 255, 255, 220))
-
-        chart.addSeries(self.possible_top_line)
-        chart.addSeries(self.possible_bottom_line)
-
-        self.chart.scene().addItem(self.possible_top_text)
-        self.chart.scene().addItem(self.possible_bottom_text)
-
-        # 将坐标轴与系列关联
-        self.possible_top_line.attachAxis(self.axisX)
-        self.possible_top_line.attachAxis(self.axisY)
-        self.possible_bottom_line.attachAxis(self.axisX)
-        self.possible_bottom_line.attachAxis(self.axisY)
+        self.possible_top = None
+        self.possible_bottom = None
 
         self.switch_lines_visible()
 
-
-
     def new_support(self):
-        # new_support = self.support - self.high_above_ma_diff if not self.support_lines else self.support - (self.high_above_ma_diff * (len(self.support_lines) + 1))
         new_support = self.support - ((self.high_above_ma_diff if self.high_above_ma_diff else self.downtrend_diff) * (len(self.support_lines) + 1))
-        # 将新支撑位添加到支撑列表
         self.support_list.append(new_support)
-        new_support_line = QLineSeries()
-        new_support_line.setPen(QPen(QColor('red'), 1))
-        self.chart.addSeries(new_support_line)
-        new_support_line.attachAxis(self.axisX)
-        new_support_line.attachAxis(self.axisY)
-        new_support_line.pointsReplaced.connect(self.set_price_text)  # Connect the signal to the new slot
-        new_support_line.replace([QPointF(-1, new_support), QPointF(10000, new_support)])
-        
-        new_support_text = QGraphicsTextItem()
-        new_support_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        new_support_text.setDefaultTextColor(QColor('red'))
-        self.chart.scene().addItem(new_support_text)
-        new_support_text.setPlainText(str(int(new_support)))
-        self.support_lines.append([new_support_line, new_support_text])
+        self.support_lines.append(new_support)
 
-        if self.isHide:
-            new_support_text.hide()
-            new_support_line.hide()
-
-        
-    
     def new_resistance(self):
-        # print('here')
-        # new_resistance = self.resistance + self.low_below_ma_diff if not self.resistance_lines else self.resistance + (self.low_below_ma_diff * (len(self.resistance_lines) + 1))
         new_resistance = self.resistance + ((self.low_below_ma_diff if self.low_below_ma_diff else self.uptrend_diff) * (len(self.resistance_lines) + 1))
-        # 将新阻力位添加到阻力列表
         self.resistance_list.append(new_resistance)
-        new_resistance_line = QLineSeries()
-        self.chart.addSeries(new_resistance_line)
-        new_resistance_line.setPen(QPen(QColor('green'), 1))
-        new_resistance_line.attachAxis(self.axisX)
-        new_resistance_line.attachAxis(self.axisY)
-        new_resistance_line.pointsReplaced.connect(self.set_price_text)  # Connect the signal to the new slot
-        new_resistance_line.replace([QPointF(-1, new_resistance), QPointF(10000, new_resistance)])
-        
-        new_resistance_text = QGraphicsTextItem()
-        new_resistance_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        new_resistance_text.setDefaultTextColor(QColor('green'))
-        self.chart.scene().addItem(new_resistance_text)
-        new_resistance_text.setPlainText(str(int(new_resistance)))
-        self.resistance_lines.append([new_resistance_line, new_resistance_text])
-
-        if self.isHide:
-            new_resistance_text.hide()
-            new_resistance_line.hide()
-
-        
+        self.resistance_lines.append(new_resistance)
 
     def clear_support(self):
-        for support_line, support_text in self.support_lines:
-            self.chart.removeSeries(support_line)
-            self.chart.scene().removeItem(support_text)
-        self.support_lines = []
+        self.support_lines.clear()
 
     def clear_resistance(self):
-        # print('clearing')
-        for resistance_line, resistance_text in self.resistance_lines:
-            self.chart.removeSeries(resistance_line)
-            self.chart.scene().removeItem(resistance_text)
-        self.resistance_lines = []
-        
-
-        
+        self.resistance_lines.clear()
 
     def add_point(self, price, ma):
         # 获取当前图表的范围
@@ -230,7 +87,6 @@ class MirrorLineManager:
                 # 重置支撑列表
                 self.support_list = [self.support]
                 # 更新水平线：x 从 x_min 到 x_max, y 为 mirror_y
-                self.mirror_line_above.replace([QPointF(-1, self.support), QPointF(10000, self.support)])
                 self.last_state = "above"
                 # print(f"ma={ma}, price={price}, diff={price_diff}, max_diff={self.high_above_ma}, support={self.support}")
 
@@ -245,7 +101,6 @@ class MirrorLineManager:
                     self.clear_support()
                 # 重置支撑列表
                 self.support_list = [self.support]
-                self.mirror_line_above.replace([QPointF(-1, self.support), QPointF(10000, self.support)])
                 self.last_state = "above"
 
 
@@ -259,7 +114,6 @@ class MirrorLineManager:
                     self.clear_support()
                 # 重置支撑列表
                 self.support_list = [self.support]
-                self.mirror_line_above.replace([QPointF(-1, self.support), QPointF(10000, self.support)])
                 self.last_state = "above"
 
             # if self.resistance and self.low_below_ma_diff and price > (self.resistance if not self.resistance_lines else self.resistance + (self.low_below_ma_diff * len(self.resistance_lines))):
@@ -284,7 +138,6 @@ class MirrorLineManager:
                 if self.resistance_lines:
                     self.clear_resistance()
                 self.resistance_list = [self.resistance] # 初始化压力线列表
-                self.mirror_line_below.replace([QPointF(-1, self.resistance), QPointF(10000, self.resistance)])
                 self.last_state = "below"
                 # print(f"ma={ma}, price={price}, diff={price_diff}, max_diff={self.low_below_ma}, resistance={self.resistance}")
             elif price_diff >= self.low_below_ma_diff:
@@ -297,7 +150,6 @@ class MirrorLineManager:
                         self.max_resistances = len(self.resistance_list)
                     self.clear_resistance()
                 self.resistance_list = [self.resistance]
-                self.mirror_line_below.replace([QPointF(-1, self.resistance), QPointF(10000, self.resistance)])
                 self.last_state = "below"
                 
             elif price < self.low_below_ma:
@@ -309,7 +161,6 @@ class MirrorLineManager:
                         self.max_resistances = len(self.resistance_list)
                     self.clear_resistance()
                 self.resistance_list = [self.resistance]
-                self.mirror_line_below.replace([QPointF(-1, self.resistance), QPointF(10000, self.resistance)])
                 self.last_state = "below"
                 # self.set_price_text()
 
@@ -336,7 +187,6 @@ class MirrorLineManager:
                         if self.support_lines:
                             self.clear_support()
                         self.support_list = [self.support]
-                        self.mirror_line_above.replace([QPointF(-1, self.support), QPointF(10000, self.support)])
 
             while (self.support and self.downtrend_diff and price < self.support - (self.downtrend_diff * len(self.support_lines))):
                 self.new_support()
@@ -353,7 +203,6 @@ class MirrorLineManager:
                         if self.resistance_lines:
                             self.clear_resistance()
                         self.resistance_list = [self.resistance]
-                        self.mirror_line_below.replace([QPointF(-1, self.resistance), QPointF(10000, self.resistance)])
 
             while (self.resistance and self.uptrend_diff and price > self.resistance + (self.uptrend_diff * len(self.resistance_lines))):
                 self.new_resistance()
@@ -362,7 +211,6 @@ class MirrorLineManager:
             middle_line = (self.resistance_list[0] + self.support_list[0]) / 2
             if self.middle_line != middle_line:
                 self.middle_line = middle_line
-                self.middle_line_series.replace([QPointF(-1, self.middle_line), QPointF(10000, self.middle_line)])
     '''
     def set_price_text(self):     
         x = self.chart.parent().price_series.count() + 5
@@ -400,105 +248,105 @@ class MirrorLineManager:
     '''
 
     def set_price_text(self):
+        self._request_update()
 
-        plot_rect = self.chart.plotArea()
+    def _request_update(self):
+        view = self.chart.parent()
+        if view is not None:
+            view.viewport().update()
 
-        # chart最右边
-        right_x = plot_rect.right()
+    def _map_price_y(self, price):
+        view = self.chart.parent()
+        chart_pos = self.chart.mapToPosition(QPointF(self.axisX.min(), float(price)), view.price_series)
+        return view.mapFromScene(self.chart.mapToScene(chart_pos)).y()
 
-        def set_text_pos(text_item, price):
+    def _draw_horizontal_line(self, painter, plot_rect, price, color, width=1, style=Qt.SolidLine):
+        y = self._map_price_y(price)
+        painter.setPen(QPen(color, width, style))
+        painter.drawLine(QPointF(plot_rect.left(), y), QPointF(plot_rect.right(), y))
 
-            # 必须先设置文本
-            # 否则boundingRect宽度可能不正确
-            text_rect = text_item.boundingRect()
+    def _draw_price_label(self, painter, plot_rect, price, color, text=None, background=False):
+        if price is None:
+            return
+        text = text if text is not None else f"{price:.2f}"
+        fm = QFontMetrics(painter.font())
+        text_width = fm.horizontalAdvance(text)
+        x = plot_rect.right() - text_width
+        y = self._map_price_y(price)
+        if background:
+            painter.fillRect(QRectF(x - 2, y - 1, text_width + 4, fm.height() + 2), QColor(255, 255, 255, 220))
+        painter.setPen(color)
+        painter.drawText(QPointF(x, y + fm.ascent()), text)
 
-            # 这里只需要y坐标
-            scene_y = self.chart.mapToPosition(
-                QPointF(0, price),
-                self.chart.parent().price_series
-            ).y()
+    def draw(self, painter):
+        view = self.chart.parent()
+        if view is None or not hasattr(view, "price_series"):
+            return
+        plot = self.chart.plotArea()
+        top_left = view.mapFromScene(self.chart.mapToScene(plot.topLeft()))
+        bottom_right = view.mapFromScene(self.chart.mapToScene(plot.bottomRight()))
+        plot_rect = QRectF(QPointF(top_left), QPointF(bottom_right))
+        if plot_rect.width() <= 0 or plot_rect.height() <= 0:
+            return
 
-            # 右对齐到chart边缘
-            text_item.setPos(
-                right_x - text_rect.width(),
-                scene_y
-            )
+        painter.save()
+        try:
+            if not self.isHide:
+                painter.save()
+                painter.setClipRect(plot_rect)
+                if self.support is not None:
+                    self._draw_horizontal_line(painter, plot_rect, self.support, QColor("red"))
+                if self.resistance is not None:
+                    self._draw_horizontal_line(painter, plot_rect, self.resistance, QColor("green"))
+                for price in self.support_lines:
+                    self._draw_horizontal_line(painter, plot_rect, price, QColor("red"))
+                for price in self.resistance_lines:
+                    self._draw_horizontal_line(painter, plot_rect, price, QColor("green"))
+                if self.middle_line:
+                    self._draw_horizontal_line(painter, plot_rect, self.middle_line, QColor("darkorange"))
+                painter.restore()
 
-            text_item.setZValue(1000)
+                if self.resistance is not None:
+                    self._draw_price_label(painter, plot_rect, self.resistance, QColor("green"))
+                for price in self.support_lines:
+                    self._draw_price_label(painter, plot_rect, price, QColor("red"), str(int(price)))
+                if self.support is not None:
+                    self._draw_price_label(painter, plot_rect, self.support, QColor("red"))
+                for price in self.resistance_lines:
+                    self._draw_price_label(painter, plot_rect, price, QColor("green"), str(int(price)))
+                if self.middle_line:
+                    self._draw_price_label(painter, plot_rect, self.middle_line, QColor("darkorange"))
 
-        # =========================
-        # resistance
-        # =========================
+            painter.save()
+            painter.setClipRect(plot_rect)
+            if self.possible_top is not None:
+                self._draw_horizontal_line(painter, plot_rect, self.possible_top, QColor("green"), 1, Qt.DashLine)
+            if self.possible_bottom is not None:
+                self._draw_horizontal_line(painter, plot_rect, self.possible_bottom, QColor("red"), 1, Qt.DashLine)
+            painter.restore()
 
-        if self.resistance is not None:
+            if self.possible_top is not None:
+                self._draw_price_label(painter, plot_rect, self.possible_top, QColor("darkgreen"), background=True)
+            if self.possible_bottom is not None:
+                self._draw_price_label(painter, plot_rect, self.possible_bottom, QColor("red"), background=True)
+        finally:
+            painter.restore()
 
-            self.resistance_text.setPlainText(
-                f"{self.resistance:.2f}"
-            )
+    def update_possible_top_bottom(self, top, bottom):
+        if not top or not bottom:
+            return
+        step = self.chart.parent().min_price_change
+        self.possible_top = math.ceil(top / step) * step
+        self.possible_bottom = math.floor(bottom / step) * step
+        self._request_update()
 
-            set_text_pos(
-                self.resistance_text,
-                self.resistance
-            )
-
-            for _, support_text in self.support_lines:
-
-                try:
-                    price = float(
-                        support_text.toPlainText()
-                    )
-                except:
-                    continue
-
-                set_text_pos(
-                    support_text,
-                    price
-                )
-
-        # =========================
-        # support
-        # =========================
-
-        if self.support is not None:
-
-            self.support_text.setPlainText(
-                f"{self.support:.2f}"
-            )
-
-            set_text_pos(
-                self.support_text,
-                self.support
-            )
-
-            for _, resistance_text in self.resistance_lines:
-
-                try:
-                    price = float(
-                        resistance_text.toPlainText()
-                    )
-                except:
-                    continue
-
-                set_text_pos(
-                    resistance_text,
-                    price
-                )
-
-        # =========================
-        # middle line
-        # =========================
-
-        if self.middle_line:
-
-            self.middle_line_text.setPlainText(
-                f"{self.middle_line:.2f}"
-            )
-
-            set_text_pos(
-                self.middle_line_text,
-                self.middle_line
-            )
-
+    def set_possible_top_bottom_text(self, top, bottom):
+        if not top or not bottom:
+            return
+        step = self.chart.parent().min_price_change
+        self.possible_top = math.ceil(top / step) * step
+        self.possible_bottom = math.floor(bottom / step) * step
+        self._request_update()
 
     def update_possible_top_bottom(self, top, bottom):
         if not top or not bottom:
@@ -532,34 +380,6 @@ class MirrorLineManager:
         scene_pos = self.chart.mapToPosition(chart_pos, self.chart.parent().price_series)
         self.possible_bottom_text.setPos(scene_pos)
 
-    def switch_lines_visible(self, isVisible = None):
+    def switch_lines_visible(self, isVisible=None):
         self.isHide = not isVisible if isVisible is not None else not self.isHide
-
-
-        if self.isHide:
-            self.mirror_line_above.hide()
-            self.mirror_line_below.hide()
-            self.middle_line_series.hide()
-            self.support_text.hide()
-            self.resistance_text.hide()
-            self.middle_line_text.hide()
-            for support_line, support_text in self.support_lines:
-                support_line.hide()
-                support_text.hide()
-            for resistance_line, resistance_text in self.resistance_lines:
-                resistance_line.hide()
-                resistance_text.hide()
-        else:
-            self.mirror_line_above.show()
-            self.mirror_line_below.show()
-            self.middle_line_series.show()
-            self.support_text.show()
-            self.resistance_text.show()
-            self.middle_line_text.show()
-            for support_line, support_text in self.support_lines:
-                support_line.show()
-                support_text.show()
-            for resistance_line, resistance_text in self.resistance_lines:
-                resistance_line.show()
-                resistance_text.show()
-        
+        self._request_update()
