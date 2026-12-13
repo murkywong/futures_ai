@@ -211,6 +211,7 @@ class MirrorLineManager:
             middle_line = (self.resistance_list[0] + self.support_list[0]) / 2
             if self.middle_line != middle_line:
                 self.middle_line = middle_line
+        self._request_update()
     '''
     def set_price_text(self):     
         x = self.chart.parent().price_series.count() + 5
