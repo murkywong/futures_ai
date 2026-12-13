@@ -594,12 +594,6 @@ class CustomChartView(QChartView):
             self.y2_items.append(item)
 
         #########################################################################################
-        # 移动中线文本与状态变量
-        self.moving_middle_text = QGraphicsTextItem(self.chart)
-        self.moving_middle_text.document().setDocumentMargin(0)  # 设置文档边距为0
-        self.moving_middle_text.setDefaultTextColor(QColor('#000080'))
-        self.moving_middle_text.setZValue(999)
-
         self.moving_top_price = float("-inf")
         self.moving_bottom_price = float("inf")
         self.moving_middle_price = 0
@@ -629,14 +623,11 @@ class CustomChartView(QChartView):
         )
         self.entry_checkbox.setChecked(True)
 
+        self.trend_lines_visible = True
+        self.trend_line_points = []
+        self.pre_line_points = []
         self.trend_line_checkbox.setChecked(True)
-        self.trend_line_checkbox.toggled.connect(
-            lambda visible: (
-                self.moneyflow_trend_series.setVisible(visible),
-                self.price_trend_series.setVisible(visible),
-                self.retailflow_trend_series.setVisible(visible),
-            )
-        )
+        self.trend_line_checkbox.toggled.connect(self.set_trend_lines_visible)
         self.trend_line_checkbox.setChecked(False)
 
         #########################################################################################
@@ -774,13 +765,6 @@ class CustomChartView(QChartView):
             dict(attr_name="x_line", series_type="line", axis_y=self.axis_y, color=QColor(100, 100, 100), width=1, style=Qt.DashLine, points=[(0, 0), (0, 10000)], visible=False),
             dict(attr_name="range_start_line", series_type="line", axis_y=self.axis_y, color="darkorange", width=1, style=Qt.DashLine, visible=False),
             dict(attr_name="range_end_line", series_type="line", axis_y=self.axis_y, color="darkorange", width=1, style=Qt.DashLine, visible=False),
-            dict(attr_name="moneyflow_trend_series", series_type="line", axis_y=self.axis_y2, color="darkgrey", width=1.2, style=Qt.DashLine),
-            dict(attr_name="retailflow_trend_series", series_type="line", axis_y=self.axis_y5, color=QColor(0, 0, 255, 128), width=1.2, style=Qt.DashLine),
-            dict(attr_name="price_trend_series", series_type="line", axis_y=self.axis_y3, color="#800080", width=1.2, style=Qt.DashLine),
-            dict(attr_name="pre_line1_series", series_type="line", axis_y=self.axis_y3, color="black", width=1.2, style=Qt.DashLine),
-            dict(attr_name="pre_line2_series", series_type="line", axis_y=self.axis_y3, color="black", width=1.2, style=Qt.DashLine),
-            dict(attr_name="pre_line3_series", series_type="line", axis_y=self.axis_y3, color=QColor(139, 69, 19), width=1.2, style=Qt.DashLine),
-            dict(attr_name="moving_middle_line", series_type="line", axis_y=self.axis_y3, color="#000080", width=1),
         ]
 
         for spec in series_specs:
@@ -1405,32 +1389,21 @@ class CustomChartView(QChartView):
             return ""
 
 
+    def set_trend_lines_visible(self, visible):
+        self.trend_lines_visible = visible
+        self.viewport().update()
+
     def set_moving_middle_price(self, price: float, ma: float):
-        if (abs(price - ma) >= self.min_price_change * 10):
+        if abs(price - ma) >= self.min_price_change * 10:
             if price < ma and price < self.moving_bottom_price:
-                self.moving_top_price = float("-inf")     # 反向穿过了ma，重置
+                self.moving_top_price = float("-inf")
                 self.moving_bottom_price = price
                 self.moving_middle_price = (ma + price) / 2
-                self.moving_middle_line.replace([QPointF(-1, self.moving_middle_price), QPointF(10000, self.moving_middle_price)])
-                
-
             elif price > ma and price > self.moving_top_price:
-                self.moving_bottom_price = float("inf")     # 反向穿过了ma，重置
+                self.moving_bottom_price = float("inf")
                 self.moving_top_price = price
                 self.moving_middle_price = (ma + price) / 2
-                self.moving_middle_line.replace([QPointF(-1, self.moving_middle_price), QPointF(10000, self.moving_middle_price)])
-        
-        x = self.chart.parent().price_series.count() + 5
-        # self.moving_middle_text.setPos(QPointF(x, self.moving_middle_price))
-        self.moving_middle_text.setPlainText(f'{self.moving_middle_price:.2f}')
-
-        point = self.chart.mapToPosition(
-        QPointF(x, self.moving_middle_price),
-            self.moving_middle_line
-        )
-
-        self.moving_middle_text.setPos(point)
-
+        self.viewport().update()
 
     def adjust_x_range_for_labels(self):
 
@@ -1922,17 +1895,24 @@ class CustomChartView(QChartView):
                 # self.calculate_segment_labels()
 
             #################################################################################################################
-            # 这里画3条首尾线
+            # 缓存资金流、散户资金流和价格趋势线的端点，绘制时按各自坐标轴重新映射
             start_idx = self.price_rsi.group_index[-4][-1] if len(self.price_rsi.group_index) > 3 and self.price_rsi.group_index[-4] else 0
-            self.moneyflow_trend_series.replace([self.dir_series.at(start_idx), self.dir_series.at(self.dir_series.count() - 1)])
-            self.retailflow_trend_series.replace([self.retail_flow_series.at(start_idx), self.retail_flow_series.at(self.retail_flow_series.count() - 1)])
-            self.price_trend_series.replace([self.price_series.at(start_idx), self.price_series.at(self.price_series.count() - 1)])
-            #################################################################################################################
-            # 画前高前低线
-            if len(self.price_rsi.extreme_prices) > 3:
-                self.pre_line3_series.replace([QPointF(self.price_rsi.extreme_prices_idx[-4], self.price_rsi.extreme_prices[-4]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-4])])
-                self.pre_line2_series.replace([QPointF(self.price_rsi.extreme_prices_idx[-3], self.price_rsi.extreme_prices[-3]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-3])])
-                self.pre_line1_series.replace([QPointF(self.price_rsi.extreme_prices_idx[-2], self.price_rsi.extreme_prices[-2]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-2])])
+            self.trend_line_points = []
+            for source_series, color in ((self.dir_series, QColor("darkgrey")), (self.retail_flow_series, QColor(0, 0, 255, 128)), (self.price_series, QColor("#800080"))):
+                if source_series.count():
+                    idx = min(start_idx, source_series.count() - 1)
+                    self.trend_line_points.append((source_series.at(idx), source_series.at(source_series.count() - 1), source_series, color))
+
+            # 缓存前高前低线的端点
+            if len(self.price_rsi.extreme_prices) > 3 and self.price_series.count():
+                self.pre_line_points = [
+                    (QPointF(self.price_rsi.extreme_prices_idx[-4], self.price_rsi.extreme_prices[-4]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-4]), self.price_series, QColor(139, 69, 19)),
+                    (QPointF(self.price_rsi.extreme_prices_idx[-3], self.price_rsi.extreme_prices[-3]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-3]), self.price_series, QColor("black")),
+                    (QPointF(self.price_rsi.extreme_prices_idx[-2], self.price_rsi.extreme_prices[-2]), QPointF(self.price_series.count(), self.price_rsi.extreme_prices[-2]), self.price_series, QColor("black")),
+                ]
+            else:
+                self.pre_line_points = []
+            self.viewport().update()
             #################################################################################################################
 
             format_number = lambda num: f"<span style='color: {'red' if num > 0 else 'darkgreen'};'>{num / 1e8:.2f}</span> 亿" if num >= 1e8 else f"<span style='color: {'red' if num > 0 else 'darkgreen'};'>{num / 1e4:.2f}</span> 万"
@@ -3074,16 +3054,6 @@ class CustomChartView(QChartView):
 
         #########################################################################################
         x = self.chart.parent().price_series.count() + 5
-        # self.moving_middle_text.setPos(QPointF(x, self.moving_middle_price))
-        self.moving_middle_text.setPlainText(f'{self.moving_middle_price:.2f}')
-
-        point = self.chart.mapToPosition(
-            QPointF(x, self.moving_middle_price),
-                self.moving_middle_line
-        )
-
-        self.moving_middle_text.setPos(point)
-
         self.position_cost_line.update_text_position(x)
 
         # 更新y2标签的位置
@@ -3344,6 +3314,43 @@ class CustomChartView(QChartView):
         finally:
             painter.end()
 
+    def _map_series_point(self, point, series):
+        chart_point = self.chart.mapToPosition(point, series)
+        return QPointF(self.mapFromScene(self.chart.mapToScene(chart_point)))
+
+    def _draw_manual_lines(self, painter):
+        plot = self.chart.plotArea()
+        top_left = self.mapFromScene(self.chart.mapToScene(plot.topLeft()))
+        bottom_right = self.mapFromScene(self.chart.mapToScene(plot.bottomRight()))
+        plot_rect = QRectF(QPointF(top_left), QPointF(bottom_right))
+        if plot_rect.width() <= 0 or plot_rect.height() <= 0:
+            return
+
+        painter.save()
+        try:
+            painter.setClipRect(plot_rect)
+            if self.trend_lines_visible:
+                for start_point, end_point, series, color in self.trend_line_points:
+                    painter.setPen(QPen(color, 1.2, Qt.DashLine))
+                    painter.drawLine(self._map_series_point(start_point, series), self._map_series_point(end_point, series))
+
+            for start_point, end_point, series, color in self.pre_line_points:
+                painter.setPen(QPen(color, 1.2, Qt.DashLine))
+                painter.drawLine(self._map_series_point(start_point, series), self._map_series_point(end_point, series))
+
+            if self.moving_middle_price:
+                center = self._map_series_point(QPointF(self.axis_x.min(), self.moving_middle_price), self.price_series)
+                painter.setPen(QPen(QColor("#000080"), 1))
+                painter.drawLine(QPointF(plot_rect.left(), center.y()), QPointF(plot_rect.right(), center.y()))
+        finally:
+            painter.restore()
+
+        if self.moving_middle_price:
+            label_pos = self._map_series_point(QPointF(self.price_series.count() + 5, self.moving_middle_price), self.price_series)
+            fm = QFontMetrics(painter.font())
+            painter.setPen(QColor("#000080"))
+            painter.drawText(QPointF(label_pos.x(), label_pos.y() + fm.ascent()), f"{self.moving_middle_price:.2f}")
+
     def paintEvent(self, event):
         super().paintEvent(event)
         self._draw_pre_price_axis_labels()
@@ -3356,6 +3363,9 @@ class CustomChartView(QChartView):
         painter = QPainter(self.viewport())
         try:
             painter.setRenderHint(QPainter.Antialiasing)
+            self._draw_manual_lines(painter)
+            if getattr(self, "mlm", None):
+                self.mlm.draw(painter)
 
             segment_infos = self.mssm.structure_state + [self.mssm.current_state]
 
