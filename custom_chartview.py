@@ -782,44 +782,7 @@ class CustomChartView(QChartView):
             points=[(0, 50), (10000, 50)],
         )
 
-        if self.pre_bottom_price and self.pre_top_price:
-            self.create_series(
-                series_type="line",
-                axis_y=self.axis_y3,
-                width=1.5,
-                dash_pattern=[3, 6],  # 想要更密就传 [3, 2]，想要更疏就传 [10, 6]
-                points=[(0, self.pre_close_price), (10000, self.pre_close_price)],
-            )
-
-            self.create_series(
-                series_type="line",
-                axis_y=self.axis_y3,
-                color="#D90429",
-                width=1.5,
-                # dash_pattern=[8, 3],  # 想要更密就传 [3, 2]，想要更疏就传 [10, 6]
-                dash_pattern=[3, 6],  # 想要更密就传 [3, 2]，想要更疏就传 [10, 6]
-                points=[(0, self.pre_top_price), (10000, self.pre_top_price)],
-            )
-
-            self.create_series(
-                series_type="line",
-                axis_y=self.axis_y3,
-                color="#16A34A",
-                width=1.5,
-                dash_pattern=[3, 6],  # 想要更密就传 [3, 2]，想要更疏就传 [10, 6]
-                points=[(0, self.pre_bottom_price), (10000, self.pre_bottom_price)],
-            )
-
-            self.create_series(
-                series_type="line",
-                axis_y=self.axis_y3,
-                # color="#5B21B6",
-                color="#78350F",
-                width=1.5,
-                dash_pattern=[3, 6],  # 想要更密就传 [3, 2]，想要更疏就传 [10, 6]
-                points=[(0, (self.pre_top_price + self.pre_bottom_price) / 2), (10000, (self.pre_top_price + self.pre_bottom_price) / 2)],
-            )
-            # print((self.pre_top_price + self.pre_bottom_price) / 2)
+        # 昨收、昨高、昨低和中间价改由 paintEvent 绘制，避免创建额外的 QLineSeries.
 
 
 
@@ -3365,6 +3328,21 @@ class CustomChartView(QChartView):
             for start_point, end_point, series, color in self.pre_line_points:
                 painter.setPen(QPen(color, 1.2, Qt.DashLine))
                 painter.drawLine(self._map_series_point(start_point, series), self._map_series_point(end_point, series))
+
+            if self.pre_bottom_price and self.pre_top_price:
+                mid_price = (self.pre_top_price + self.pre_bottom_price) / 2
+                pre_lines = (
+                    (self.pre_close_price, QColor("black")),
+                    (self.pre_top_price, QColor("#D90429")),
+                    (self.pre_bottom_price, QColor("#16A34A")),
+                    (mid_price, QColor("#78350F")),
+                )
+                for price, color in pre_lines:
+                    point = self._map_series_point(QPointF(0, price), self.price_series)
+                    pen = QPen(color, 1.5)
+                    pen.setDashPattern([3, 6])
+                    painter.setPen(pen)
+                    painter.drawLine(QPointF(plot_rect.left(), point.y()), QPointF(plot_rect.right(), point.y()))
 
             if self.moving_middle_price:
                 center = self._map_series_point(QPointF(self.axis_x.min(), self.moving_middle_price), self.price_series)
