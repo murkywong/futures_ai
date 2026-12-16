@@ -3783,7 +3783,7 @@
       },
       "R5 专项核查": {
         "轮次": "R5 专项核查",
-        "覆盖": "已对15/76个重点异常品种逐一提交专项查询：cu、al、zn、sn、lc、li、eg、ps、sh、eb、rb、ru、br、ec、sc。未查询：PX、SH、PR、i、ss、SF、SM、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、SA、UR、nr、sp、jm、j、hc、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lg、ad、bz、PL、op、pt、pd、SO。",
+        "覆盖": "已对15/76个重点异常品种逐一提交专项查询：cu、al、zn、sn、lc、li、eg、ps、SH、eb、rb、ru、br、ec、sc。未查询：PX、PR、i、ss、SF、SM、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、SA、UR、nr、sp、jm、j、hc、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lg、ad、bz、PL、op、pt、pd、SO。",
         "本轮执行结果": "部分完成，仍有待核查项目；已提交专项查询15/76，严格完成0/76；15个品种状态为“部分完成，仍有待核查项目”，其余61个为“未执行”。",
         "本轮未完成原因": "尚未对76个品种逐一完成异常触发、兑现状态、反向证据及失效条件核验；未查询的61个品种不得视为无异常。"
       },
