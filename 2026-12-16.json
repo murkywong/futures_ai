@@ -3781,37 +3781,37 @@
       "R1 新闻公告": {
         "轮次": "R1 新闻公告",
         "覆盖": "本次执行逐品种查询 76/76：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
-        "本轮执行结果": "部分完成，仍有待核查项目；76/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；0 个品种未完成本轮核验。76个代码均仅达到检索入口/搜索结果收集阶段，严格完成0/76。",
+        "本轮执行结果": "部分完成，仍有待核查项目；76/76个品种均已建立独立检索入口，但76/76均未完成严格原文核验及供需影响闭环，严格完成0/76。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       },
       "R2 行业数据": {
         "轮次": "R2 行业数据",
         "覆盖": "本次执行逐品种查询 26/76：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY。",
-        "本轮执行结果": "部分完成，仍有待核查项目；26/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；50 个品种未完成本轮核验。未覆盖：SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
+        "本轮执行结果": "部分完成，仍有待核查项目；26/76个品种已进入本轮查询，但均未完成严格证据闭环；50/76个品种未覆盖。未覆盖：SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       },
       "R3 期货公司报告": {
         "轮次": "R3 期货公司报告",
         "覆盖": "本次执行逐品种查询 26/76：SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK。",
-        "本轮执行结果": "部分完成，仍有待核查项目；26/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；50 个品种未完成本轮核验。未覆盖：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
+        "本轮执行结果": "部分完成，仍有待核查项目；26/76个品种已进入本轮查询，但均未完成严格证据闭环；50/76个品种未覆盖。未覆盖：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       },
       "R4 交易所及库存仓单": {
         "轮次": "R4 交易所及库存仓单",
         "覆盖": "本次执行逐品种查询 20/76：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM。",
-        "本轮执行结果": "部分完成，仍有待核查项目；20/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；56 个品种未完成本轮核验。未覆盖：p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
+        "本轮执行结果": "部分完成，仍有待核查项目；20/76个品种已进入本轮查询，但均未完成严格证据闭环；56/76个品种未覆盖。未覆盖：p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       },
       "R5 专项核查": {
         "轮次": "R5 专项核查",
         "覆盖": "本次执行逐品种查询 15/76：cu、al、zn、sn、lc、li、eg、ps、SH、eb、rb、ru、br、ec、sc。",
-        "本轮执行结果": "部分完成，仍有待核查项目；15/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；61 个品种未完成本轮核验。未覆盖：PX、PR、i、ss、SF、SM、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、SA、UR、nr、sp、jm、j、hc、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lg、ad、bz、PL、op、pt、pd、SO。",
+        "本轮执行结果": "部分完成，仍有待核查项目；15/76个品种已进入本轮查询，但均未完成严格证据闭环；61/76个品种未覆盖。未覆盖：PX、PR、i、ss、SF、SM、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、SA、UR、nr、sp、jm、j、hc、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lg、ad、bz、PL、op、pt、pd、SO。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       },
       "R6 深度分析": {
         "轮次": "R6 深度分析",
         "覆盖": "本次执行逐品种查询 22/76：PX、i、cu、al、a、b、y、m、p、OI、RM、rb、hc、jm、j、lc、li、ru、br、eg、TA、TL。",
-        "本轮执行结果": "部分完成，仍有待核查项目；22/76 个品种进入本轮资料核验，但尚未完成原始来源、发布时间、统计日、口径、反向证据及产业链闭环审阅；54 个品种未完成本轮核验。未覆盖：SH、PR、ss、SF、SM、zn、pb、ni、au、ag、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、l、v、pp、eb、SA、UR、nr、sp、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、ao、ec、lg、ps、ad、bz、PL、op、pt、pd、SO；已检索的品种仍未逐项完成六维深度分析、Top3利多/利空和失效条件闭环。",
+        "本轮执行结果": "部分完成，仍有待核查项目；22/76个品种已进入本轮查询，但均未完成严格证据闭环；54/76个品种未覆盖。未覆盖：SH、PR、ss、SF、SM、zn、pb、ni、au、ag、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、l、v、pp、eb、SA、UR、nr、sp、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、ao、ec、lg、ps、ad、bz、PL、op、pt、pd、SO；已检索的品种仍未逐项完成六维深度分析、Top3利多/利空和失效条件闭环。",
         "本轮未完成原因": "当前工具单轮搜索返回的是相关性结果，无法证明全产业链证据闭环；需继续逐品种检索与原文核对。查询提交和搜索摘要均不计为完成。"
       }
     },
