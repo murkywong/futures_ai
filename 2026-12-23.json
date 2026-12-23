@@ -2671,38 +2671,38 @@
     "本次检索执行情况": {
       "R1": {
         "轮次": "R1 最新新闻与公告",
-        "覆盖": "77/77代码均已逐一使用代码、中文名和产业链关键词提交独立新闻/公告查询；可确认本日新发布信息：SC；其余76个代码当前检索命中以12/22及以前资料为主或未取得足够原文，不能认定无变化。",
-        "本轮执行结果": "SC=已完成，发现新增信息；其余76/77=部分完成，仍有待核查项目；严格完成数1/77。",
-        "本轮未完成原因": "其余品种需进一步核实企业公告原文、真实首发时间、实际执行量及反向证据；搜索无命中不等于无变化。"
+        "覆盖": "77/77逐代码独立查询：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm；本日确认新发布事实：sc；其余代码虽已查询，但未取得足够原始证据闭环。",
+        "本轮执行结果": "sc=已完成，发现新增信息；其余76个代码=部分完成，仍有待核查项目；严格完成1/77。",
+        "本轮未完成原因": "其余76个代码需继续核对真实首发时间、企业/政策原始公告、实际供需影响和反向证据；搜索无命中不等于无变化。"
       },
       "R2": {
         "轮次": "R2 专业行业网站与产业数据",
-        "覆盖": "本轮完成26条独立品种定向行业数据查询：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY；其余51代码本轮未完成独立行业网站查询。",
-        "本轮执行结果": "26个已查询代码均为部分完成，仍有待核查项目；51个代码=未执行；严格完成0/77。",
-        "本轮未完成原因": "行业检索结果多为12/22或更早统计，企业底表、同口径周度序列、订单及库存环节原始数据仍待补；其余51代码本轮未查询。"
+        "覆盖": "26/77逐代码独立查询：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY；本轮未检索代码（51）：SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm。",
+        "本轮执行结果": "已查询26个代码均为部分完成，仍有待核查项目；未执行51个代码：SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm；严格完成0/77。",
+        "本轮未完成原因": "行业检索命中多为12/22或更早统计，企业底表、同口径周度序列、订单及库存环节原始数据仍待补；其余51个代码本轮未查询。"
       },
       "R3": {
         "轮次": "R3 期货公司研报",
-        "覆盖": "42条期货公司研报定向查询记录，查询中含部分多品种合并关键词；覆盖关键词涉及能源化工、黑色、有色、农产品、硅产业、贵金属、金融和新上市品种；未能证明77个代码均已独立检索。",
-        "本轮执行结果": "有对应定向研报线索的代码均为部分完成，仍有待核查项目；未能单独核实的代码=未执行；严格完成0/77。",
+        "覆盖": "42条期货公司研报查询记录；单品种独立检索仅能确认PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni等部分记录，其余查询存在多品种合并关键词；未能证明77个代码均已独立检索。",
+        "本轮执行结果": "所有取得研报线索的代码均为部分完成，仍有待核查项目；严格完成0/77；未能独立确认的代码清单：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm。",
         "本轮未完成原因": "部分研报为12/20—12/22发布日期，未发现可归入12/23的新研报；存在摘要转引，完整PDF图表和统计口径未逐份核实，部分查询含多品种组合。"
       },
       "R4": {
         "轮次": "R4 交易所、协会及库存/仓单",
-        "覆盖": "完成7组交易所/仓单/国债/SCFIS定向检索，涉及SHFE、INE、GFEX、CZCE、DCE、ChinaBond及SSE；未对77个代码逐一取得交易所原始仓单、有效预报和上下游库存表。",
-        "本轮执行结果": "涉及品种均为部分完成，仍有待核查项目；其余品种未完成独立原表核验；严格完成0/77。",
-        "本轮未完成原因": "搜索结果未取得所有交易所12/23日终仓单/有效预报明细及协会/企业库存；仓单注销、转库和实物出库原因未闭环。"
+        "覆盖": "7组交易所/仓单/国债/SCFIS定向检索，涉及SHFE、INE、GFEX、CZCE、DCE、ChinaBond及SSE；本轮未逐代码完成原始仓单/库存核查，待逐项核对代码：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、sc、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm。",
+        "本轮执行结果": "涉及品种均为部分完成，仍有待核查项目；77个代码均未完成原始表逐项闭环；严格完成0/77。",
+        "本轮未完成原因": "未取得全部交易所12/23日终仓单/有效预报明细及协会/企业库存；仓单注销、转库和实物出库原因未闭环。"
       },
       "R5": {
         "轮次": "R5 专项核查",
-        "覆盖": "本轮专项核查聚焦jm、j、SF、SM、cu、sc、eg、lc及Los Bronces官方事件；未完成全77品种每品种15项专项查询。",
-        "本轮执行结果": "上述重点品种均为部分完成，仍有待核查项目；其余品种=未执行；严格完成0/77。",
+        "覆盖": "专项核查聚焦8个代码/领域：jm、j、SF、SM、cu、sc、eg、lc；本轮未执行专项查询代码（69）：PX、SH、PR、i、ss、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm。",
+        "本轮执行结果": "上述8个重点代码均为部分完成，仍有待核查项目；未执行69个代码：PX、SH、PR、i、ss、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm；严格完成0/77。",
         "本轮未完成原因": "焦煤停产信息来自Mysteel调研，尚未取得矿方/监管逐矿原始通报和实际日产；宁夏硅铁/硅锰实际减量与复产未核；SC袭击说法未独立证实，EIA库存待发布；EG装置负荷、LC仓单注销原因待原始资料。"
       },
       "R6": {
         "轮次": "R6 独立深度基本面分析",
-        "覆盖": "本轮对SC原油完成独立六维增量分析；其余76个品种仅沿用已有历史阶段性分析，未在本轮逐一重新独立分析。",
-        "本轮执行结果": "SC=部分完成，仍有待核查项目（EIA官方库存及实物出口证据待补）；其余76个代码=未执行本轮独立重做；严格完成0/77。",
+        "覆盖": "本轮对sc原油完成独立六维增量分析；其余76个代码未在本轮逐一重新独立分析：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm。",
+        "本轮执行结果": "sc=部分完成，仍有待核查项目（EIA官方库存及实物出口证据待补）；其余76个代码=未执行本轮独立重做：PX、SH、PR、i、ss、SF、SM、cu、al、zn、pb、ni、au、ag、a、b、y、m、OI、RM、p、c、cs、jd、CF、CY、SR、CJ、rr、fu、pg、eg、l、TA、v、pp、eb、SA、UR、ru、nr、sp、jm、j、rb、hc、sn、bc、RS、AP、PK、lh、lu、bu、MA、FG、fb、bb、PF、si、TL、ao、lc、br、ec、lg、ps、ad、bz、PL、op、pt、pd、SO、li、cm；严格完成0/77。",
         "本轮未完成原因": "原油EIA周报尚未发布；其余品种未在本轮完成供给、需求、分环节库存、价格利润、宏观替代、Top3多空、反向证据和失效条件的逐品种独立闭环。"
       }
     },
