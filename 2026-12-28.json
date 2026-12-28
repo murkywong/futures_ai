@@ -2420,7 +2420,7 @@
       "R5": {
         "轮次": "R5 专项核查",
         "覆盖": "19/77个代码触发15类异常/冲突专项；其余58码未触发。",
-        "本轮执行结果": "已完成，发现新增信息：cu,al,ss,p,ru,nr,br,j；已完成，未发现新增信息：i,rb,hc；部分完成，仍有待核查项目：pb,jm,li,ec,lg,si,ps,lc；未执行：PX,SH,PR,SF,SM,zn,ni,au,ag,a,b,y,m,OI,RM,c,cs,jd,CF,CY,SR,CJ,rr,sc,fu,pg,eg,l,TA,v,pp,eb,SA,UR,sn,bc,RS,AP,PK,lh,lu,bu,MA,FG,fb,bb,PF,TL,ao,ad,bz,PL,op,pt,pd,SO,cm",
+        "本轮执行结果": "已完成，发现新增信息：cu,al,ss,p,ru,nr,br,j；已完成，未发现新增信息：i,rb,hc；部分完成，仍有待核查项目：pb,jm,li,ec,lg,si,ps,lc；未执行：PX,SH,PR,SF,SM,zn,ni,au,ag,a,b,y,m,OI,RM,c,cs,jd,CF,CY,SR,CJ,rr,sc,fu,pg,eg,l,TA,v,pp,eb,SA,UR,sn,bc,RS,AP,PK,lh,lu,bu,MA,FG,fb,bb,PF,TL,ao,ad,bz,PL,op,pt,pd,SO,sp,cm",
         "本轮未完成原因": "pb库存分层口径冲突；jm矿停复产数量/样本范围冲突且未获事故官方通报；li出口配额未正式决定；ec缺最新SCFIS及订舱/空班；lg、si、ps、lc仍缺同日原始数据交叉验证。"
       },
       "R6": {
